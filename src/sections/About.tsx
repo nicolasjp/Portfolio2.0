@@ -22,6 +22,11 @@ import PowerBIIcon from "@/assets/icons/powerBI.svg";
 import ConfluenceIcon from "@/assets/icons/confluence.svg";
 import SynapseIcon from "@/assets/icons/synapse.svg";
 import LinuxIcon from "@/assets/icons/linux.svg";
+import DBTIcon from "@/assets/icons/dbt.svg";
+import BigQueryIcon from "@/assets/icons/bigquery.svg";
+import TerraformIcon from "@/assets/icons/terraform.svg";
+import AirflowIcon from "@/assets/icons/airflow.svg";
+import GCPIcon from "@/assets/icons/gcp.svg";
 
 //import mapImage from "@/assets/images/map.png";
 import mapImage from "@/assets/images/toulouse.png";
@@ -32,6 +37,14 @@ import { motion } from "framer-motion";
 import { useRef } from "react";
 
 const toolboxItems = [
+  {
+    title: 'DBT',
+    iconType: DBTIcon,
+  },
+  {
+    title: 'Big Query',
+    iconType: BigQueryIcon,
+  },
   {
     title: 'Azure Synapse',
     iconType: SynapseIcon,
@@ -51,6 +64,10 @@ const toolboxItems = [
   {
     title: 'Azure',
     iconType: AzureIcon,
+  },
+  {
+    title: 'GCP',
+    iconType: GCPIcon,
   },
   {
     title: 'AWS',
@@ -79,6 +96,14 @@ const toolboxItems = [
   {
     title: 'Confluence',
     iconType: ConfluenceIcon,
+  },
+  {
+    title: 'Airflow',
+    iconType: AirflowIcon,
+  },
+  {
+    title: 'Terraform',
+    iconType: TerraformIcon,
   },
   {
     title: 'Linux',
