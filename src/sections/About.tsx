@@ -4,31 +4,16 @@ import { SectionHeader } from "@/components/SectionHeader";
 //import bookImage from "@/assets/images/book-cover.png";
 import bookImage from "@/assets/images/book.jpg";
 import Image from "next/image";
-import JavascriptIcon from "@/assets/icons/square-js.svg";
-import HtmlIcon from "@/assets/icons/html5.svg";
-import CssIcon from "@/assets/icons/css3.svg";
-import ReactIcon from "@/assets/icons/react.svg";
-import ChromeIcon from "@/assets/icons/chrome.svg";
 import GithubIcon from "@/assets/icons/github.svg";
-import OracleIcon from "@/assets/icons/oracle.svg";
-import BlenderIcon from "@/assets/icons/blender.svg";
-import DockerIcon from "@/assets/icons/docker.svg";
-import FigmaIcon from "@/assets/icons/figma.svg";
 import HadoopIcon from "@/assets/icons/hadoop.svg";
-import JavaIcon from "@/assets/icons/java.svg";
 import KeycloakIcon from "@/assets/icons/keycloak.svg";
-import MongoDB from "@/assets/icons/leaf.svg";
 import Python from "@/assets/icons/python.svg";
 import RBACIcon from "@/assets/icons/rbac.svg";
 import SQLIcon from "@/assets/icons/serveur-sql.svg";
 import ShellIcon from "@/assets/icons/shell.svg";
-import Neo4jIcon from "@/assets/icons/neo4j.svg";
 import QlikIcon from "@/assets/icons/qlik.svg";
-import ManagementIcon from "@/assets/icons/management.svg";
 import GitIcon from "@/assets/icons/git.svg";
 import BabylonIcon from "@/assets/icons/babylon.svg";
-import TypeScriptIcon from "@/assets/icons/typescript.svg";
-import NodejsIcon from "@/assets/icons/nodejs.svg";
 import AzureIcon from "@/assets/icons/azure.svg";
 import AWSIcon from "@/assets/icons/aws.svg";
 import DatabricksIcon from "@/assets/icons/databricks.svg";
@@ -84,20 +69,12 @@ const toolboxItems = [
     iconType: QlikIcon,
   },
   {
-    title: 'Oracle',
-    iconType: OracleIcon,
-  },
-  {
     title: 'Python',
     iconType: Python,
   },
   {
     title: 'Shell',
     iconType: ShellIcon,
-  },
-  {
-    title: 'Java',
-    iconType: JavaIcon,
   },
   {
     title: 'Confluence',
@@ -115,22 +92,6 @@ const toolboxItems = [
     title: 'Github',
     iconType: GithubIcon,
   },
-  {
-    title: 'Docker',
-    iconType: DockerIcon,
-  },
-   {
-    title: 'MongoDB',
-    iconType: MongoDB,
-  },
-  {
-    title: 'Management',
-    iconType: ManagementIcon,
-  },  
-  // {
-  //   title: 'Neo4j',
-  //   iconType: Neo4jIcon,
-  // },
   // {
   //   title: 'Keycloak',
   //   iconType: KeycloakIcon,
@@ -140,29 +101,9 @@ const toolboxItems = [
   //   iconType: RBACIcon,
   // },
   // {
-  //   title: 'TypeScript',
-  //   iconType: TypeScriptIcon,
-  // },
-  // {
-  //   title: 'Node.js',
-  //   iconType: NodejsIcon,
-  // },
-  // {
-  //   title: 'React',
-  //   iconType: ReactIcon,
-  // },
-  // {
   //   title: 'Babylon.js',
   //   iconType: BabylonIcon,
   // },  
-  // {
-  //   title: 'Blender',
-  //   iconType: BlenderIcon,
-  // },
-  // {
-  //   title: 'Figma',
-  //   iconType: FigmaIcon,
-  // },
 ]
 
 const hobbies = [
@@ -232,47 +173,37 @@ const formations = [
   {
     title: 'Master MIAGE - IDP course @ UT3 - Paul Sabatier (2022-2024)',
     emoji: '🧑‍💻',
-    left: '5%',
-    top: '-10%',
   },
   {
     title: 'MIASHS bachelor\'s degree @ UT3 - Paul Sabatier (2019-2022)',
     emoji: '🧑‍💻',
-    left: '5%',
-    top: '25%',
   },
   {
     title: 'Certificate of Initiation in Aeronautics (BIA) - (2015-2016)',
     emoji: '✈️',
-    left: '5%',
-    top: '60%',
   },
 ]
 
 const certifications = [
   {
-    title: '<strong>Databricks Certified Data Engineer Associate (March 2025)</strong>',
+    title: '<strong> dbt Analytics Engineering (April 2026)</strong>',
     emoji: '💻',
-    left: '5%',
-    top: '-10%',
   },
   {
-    title: 'AWS Certified Solutions Architect - Associate (January 2025)',
+    title: '<strong>Databricks Data Engineer - Associate (March 2025)</strong>',
+    emoji: '💻',
+  },
+  {
+    title: 'AWS Solutions Architect - Associate (January 2025)',
     emoji: '🌐',
-    left: '5%',
-    top: '25%',
   },
   {
-    title: 'AWS Certified Cloud Practitioner (October 2024)',
+    title: 'AWS Cloud Practitioner (October 2024)',
     emoji: '🌐',//⭐
-    left: '5%',
-    top: '60%',
   },
   // {
   //   title: 'Language Assessment (Level C1-2) @ EF Auckland (2023)',
   //   emoji: '🌟',
-  //   left: '5%',
-  //   top: '60%',
   // },
 ]
 
@@ -311,50 +242,34 @@ export const AboutSection = () => {
 
 
 
-          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-4 gap-8"> 
-            <Card className="h-[320px] md:h-[340px] lg:h-[320px] p-0 flex flex-col md:col-span-3 lg:col-span-2">
-              <CardHeader 
-                title="Education" 
+          <div className="flex flex-col gap-8">
+            <Card className="p-0 flex flex-col">
+              <CardHeader
+                title="Education"
                 description="Have a look at my academic background."
-                className="px-6 py-6" 
+                className="px-6 py-6"
               />
-              <div className="relative flex-1" ref={constraintRef}>
+              <div className="flex flex-wrap gap-3 px-6 pb-6">
                 {formations.map((formation) => (
-                  <motion.div key={formation.title} className="inline-flex items-center gap-2 px-2 lg:px-4 rounded-full sm:py-4 md:py-1.5 lg:py-1.5 absolute" 
-                    style={{
-                      left: formation.left,
-                      top: formation.top,
-                    }} 
-                    
-                    dragConstraints={constraintRef}
-                  >
+                  <div key={formation.title} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 max-w-full">
                     <span>{formation.emoji}</span>
-                    <span className="font-medium text-white/80 overflow-hidden break-words">{formation.title}</span>
-                    
-                  </motion.div>
+                    <span className="font-medium text-white/80 break-words">{formation.title}</span>
+                  </div>
                 ))}
               </div>
             </Card>
-            <Card className="h-[320px] md:h-[340px] lg:h-[320px] p-0 flex flex-col md:col-span-3 lg:col-span-2">
-              <CardHeader 
-                title="Certifications" 
+            <Card className="p-0 flex flex-col">
+              <CardHeader
+                title="Certifications"
                 description="Check out the certifications I've earned."
-                className="px-6 py-6" 
+                className="px-6 py-6"
               />
-              <div className="relative flex-1" ref={constraintRef}>
+              <div className="flex flex-wrap gap-3 px-6 pb-6">
                 {certifications.map((certification) => (
-                  <motion.div key={certification.title} className="inline-flex items-center gap-2 px-2 lg:px-4 rounded-full sm:py-4 md:py-1.5 lg:py-1.5 absolute" 
-                    style={{
-                      left: certification.left,
-                      top: certification.top,
-                    }} 
-                    
-                    dragConstraints={constraintRef}
-                  >
+                  <div key={certification.title} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 max-w-full">
                     <span>{certification.emoji}</span>
-                    <span className="font-medium text-white/80 overflow-hidden break-words" dangerouslySetInnerHTML={{ __html: certification.title }} />
-                    
-                  </motion.div>
+                    <span className="font-medium text-white/80 break-words" dangerouslySetInnerHTML={{ __html: certification.title }} />
+                  </div>
                 ))}
               </div>
             </Card>
