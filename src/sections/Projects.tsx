@@ -9,6 +9,8 @@ import DailyGreenImg from "@/assets/images/dailyGreen.png";
 import KeycloakImg from "@/assets/images/keycloak.png";
 import LotteryImg from "@/assets/images/lotteryEther.jpg";
 import SkyDataLabImg from "@/assets/images/im2.png";
+import VeloToulouseImg from "@/assets/images/veloToulouse.png";
+import DataTemplateImg from "@/assets/images/dataTemplate.png";
 
 import Image from 'next/image';
 import CheckCircleIcon from '@/assets/icons/check-circle.svg';
@@ -18,6 +20,32 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
 
 const portfolioProjects = [
+  {
+    company: "Personal project",
+    year: "2026",
+    title: "VélôToulouse Analytics",
+    results: [
+      { title: "Bike-share data collected every 5 min" },
+      { title: "GCP, BigQuery, dbt and Terraform" },
+      { title: "CI/CD with GitHub Actions" },
+      { title: "Nao AI agent answering in plain French" },
+    ],
+    link: "https://youtu.be/L_KLZs3Fppw",
+    image: VeloToulouseImg,
+  },
+  {
+    company: "Personal project",
+    year: "2026",
+    title: "Data Project Template",
+    results: [
+      { title: "One base for every data project" },
+      { title: "GCP, BigQuery, dbt and Terraform" },
+      { title: "Each data change tested in isolation" },
+      { title: "Already used by three real projects" },
+    ],
+    link: "https://youtu.be/2XSR4XcQND4",
+    image: DataTemplateImg,
+  },
   {
     company: "Personal project",
     year: "2025",
