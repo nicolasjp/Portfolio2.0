@@ -1,3 +1,4 @@
+"use client";
 import darkSaasLandingPage from "@/assets/images/dark-saas-landing-page.png";
 import lightSaasLandingPage from "@/assets/images/light-saas-landing-page.png";
 import aiStartupLandingPage from "@/assets/images/ai-startup-landing-page.png";
@@ -11,7 +12,9 @@ import LotteryImg from "@/assets/images/lotteryEther.jpg";
 import SkyDataLabImg from "@/assets/images/im2.png";
 import VeloToulouseImg from "@/assets/images/veloToulouse.png";
 import DataTemplateImg from "@/assets/images/dataTemplate.png";
+import PlatformAsCodeImg from "@/assets/images/platformAsCode.png";
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import CheckCircleIcon from '@/assets/icons/check-circle.svg';
 import ArrowUpRightIcon from '@/assets/icons/arrow-up-right.svg';
@@ -45,6 +48,19 @@ const portfolioProjects = [
     ],
     link: "https://youtu.be/2XSR4XcQND4",
     image: DataTemplateImg,
+  },
+  {
+    company: "Personal project",
+    year: "2026",
+    title: "Data Platform as Code",
+    results: [
+      { title: "One pull request to set up a project" },
+      { title: "Terraform, GCP and GitHub Actions" },
+      { title: "Changes previewed before they apply" },
+      { title: "No Google Cloud key stored" },
+    ],
+    link: "https://youtu.be/zURPCKpodR8",
+    image: PlatformAsCodeImg,
   },
   {
     company: "Personal project",
@@ -147,7 +163,47 @@ const portfolioProjects = [
   },
 ];
 
+// Sticky cards are released by the bottom of the list. If their heights differ,
+// the tallest ones leave first and the stack gets out of order, so every card
+// takes the height of the tallest one.
+const useEqualCardHeights = () => {
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const equalize = () => {
+      const cards = Array.from(list.children) as HTMLElement[];
+      cards.forEach((card) => (card.style.minHeight = ""));
+      const tallest = Math.max(...cards.map((card) => card.offsetHeight));
+      cards.forEach((card) => (card.style.minHeight = `${tallest}px`));
+    };
+
+    // Only a width change can alter the natural height of the cards.
+    let lastWidth = -1;
+    const observer = new ResizeObserver(() => {
+      if (list.offsetWidth === lastWidth) return;
+      lastWidth = list.offsetWidth;
+      equalize();
+    });
+    observer.observe(list);
+
+    let active = true;
+    document.fonts.ready.then(() => active && equalize());
+
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, []);
+
+  return listRef;
+};
+
 export const ProjectsSection = () => {
+  const listRef = useEqualCardHeights();
+
   return (
     <section id="projects" className="pb-16 lg:py-24">
       <div className="container">
@@ -157,16 +213,16 @@ export const ProjectsSection = () => {
           description="See how I transformed concepts into reality with my projects, covering the full Data lifecycle, 
                         as well as 3D, cybersecurity and web development." 
         />
-        <div className="flex flex-col mt-10 md:mt-20 gap-20">
+        <div ref={listRef} className="flex flex-col mt-10 md:mt-20 gap-20">
           {portfolioProjects.map((project, projectIndex) => (
             <Card 
               key={project.title} 
-              className="px-8 pt-8 pb-0 md:pt-12 md:px-10 lg:pt-16 lg:px-20 sticky"
+              className="px-8 pt-8 pb-0 md:pt-12 md:px-10 lg:pt-16 lg:px-20 sticky flex flex-col"
               style={{
-                top: `calc(64px + ${projectIndex * 40}px`,
+                top: `calc(64px + ${projectIndex * 40}px)`,
               }}
             >
-              <div className="lg:grid lg:grid-cols-2 lg:gap-16">
+              <div className="flex flex-col grow lg:grid lg:grid-cols-2 lg:gap-16">
                 <div className="lg:pb-16">
                   <div className="bg-gradient-to-r from-emerald-300 to-sky-400 inline-flex gap-2 font-bold uppercase tracking-widest text-sm text-transparent bg-clip-text">
                     <span>{project.company}</span>
@@ -190,8 +246,8 @@ export const ProjectsSection = () => {
                     </button>
                   </a>
                 </div>
-                <div className="relative">
-                  <Image src={project.image} alt={project.title} className="mt-8 -mb-4 md:-mb-0 lg:mt-0 lg:absolute lg:h-full lg:w-auto lg:max-w-none rounded-xl" />
+                <div className="relative flex flex-col grow">
+                  <Image src={project.image} alt={project.title} className="grow object-cover object-left mt-8 -mb-4 md:-mb-0 lg:mt-0 lg:absolute lg:h-full lg:w-auto lg:max-w-none lg:min-w-[calc(100%+5rem)] rounded-xl lg:rounded-r-none" />
                 </div>
               </div>
             </Card>
@@ -201,41 +257,3 @@ export const ProjectsSection = () => {
     </section>
   );
 };
-
-
-// {
-  //   company: "Acme Corp",
-  //   year: "2022",
-  //   title: "Dark Saas Landing Page",
-  //   results: [
-  //     { title: "Enhanced user experience by 40%" },
-  //     { title: "Improved site speed by 50%" },
-  //     { title: "Increased mobile traffic by 35%" },
-  //   ],
-  //   link: "https://youtu.be/4k7IdSLxh6w",
-  //   image: darkSaasLandingPage,
-  // },
-  // {
-  //   company: "Innovative Co",
-  //   year: "2021",
-  //   title: "Light Saas Landing Page",
-  //   results: [
-  //     { title: "Boosted sales by 20%" },
-  //     { title: "Expanded customer reach by 35%" },
-  //     { title: "Increased brand awareness by 15%" },
-  //   ],
-  //   link: "https://youtu.be/7hi5zwO75yc",
-  //   image: lightSaasLandingPage,
-  // },
-  // {
-  //   company: "Quantum Dynamics",
-  //   year: "2023",
-  //   title: "AI Startup Landing Page",
-  //   results: [
-  //     { title: "Enhanced user experience by 40%" },
-  //     { title: "Improved site speed by 50%" },
-  //     { title: "Increased mobile traffic by 35%" },
-  //   ],
-  //   link: "https://youtu.be/Z7I5uSRHMHg",
-  //   image: aiStartupLandingPage,
-  // },
