@@ -211,6 +211,10 @@ const formations = [
 
 const certifications = [
   {
+    title: '<strong> HashiCorp Terraform Associate (004) (November 2026)</strong>',
+    emoji: '🏛️',
+  },
+  {
     title: '<strong> dbt Analytics Engineering (April 2026)</strong>',
     emoji: '💻',
   },
